@@ -1,0 +1,389 @@
+{
+  "4ef21e5c-7950-4b44-9727-aa35fe28c482": {
+    "application": {
+      "loan_type": "home",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "income": 82500,
+      "credit_score": 745,
+      "age": 31,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre"
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": []
+    },
+    "policy_analysis": "To determine eligibility, I will review the provided Application Data against the Policy Context.\n\n**Eligibility Check:**\n\n1. **Loan Type**: The loan type in the application is 'home', which matches the policy context.\n2. **Age**: The applicant's age is 31, which is below the maximum age at maturity (70).\n3. **Income**: The applicant's income is 82500, which is above the minimum required income (25000).\n4. **Credit Score (CIBIL)**: The applicant's credit score is 745, which is above the minimum required CIBIL score (700).\n5. **Documents**: The applicant has provided all the required documents (salary slip, employment proof, and CIBIL report).\n\n**EMI Ratio and LTV**: Since the policy context does not provide the applicant's current EMI obligations or the property value, I cannot determine if the maximum EMI ratio (0.5) and maximum LTV (0.8) criteria are met.\n\n**Employment**: The policy context requires a minimum of 2 years of employment, but the application data does not provide this information.\n\n**Conclusion:**\nBased on the available data, the applicant meets the criteria for loan type, age, income, credit score, and documents. However, I cannot determine if the applicant meets the employment, EMI ratio, and LTV criteria due to insufficient information.\n\n**Reasons for Potential Ineligibility (if any):**\n- Insufficient information about employment history\n- Insufficient information about current EMI obligations\n- Insufficient information about property value for LTV calculation\n\nI recommend providing additional information to complete the eligibility assessment.",
+    "risk": "MEDIUM",
+    "status": "APPROVED",
+    "submitted_at": "2026-03-23 16:57:51",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-23 16:58:29"
+  },
+  "1b39db60-80ab-43af-ab4f-b9bd37707cdd": {
+    "application": {
+      "loan_type": "personal",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "credit_score": 741,
+      "age": 34,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre",
+      "employer": "Name [ORGANIZATION MASKED]",
+      "income": 18000,
+      "_doc_validation": {
+        "status": "complete",
+        "missing_documents": [],
+        "conflicts": [],
+        "validation_passed": true
+      }
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": [],
+      "conflicts": [],
+      "validation_passed": true
+    },
+    "policy_analysis": "NOT ELIGIBLE \u2014 Monthly income Rs.18,000 does not meet the minimum requirement of Rs.30,000 for Personal Loan (Policy Reference: PERSONAL-INC-01). Application cannot proceed without meeting income criteria.",
+    "risk": {
+      "level": "HIGH",
+      "score": 40,
+      "flags": [
+        "INCOME_BELOW_THRESHOLD"
+      ],
+      "escalate": true,
+      "reasons": [
+        "Income Rs.18,000 below minimum Rs.30,000 (Policy: PERSONAL-INC-01)."
+      ],
+      "policy_ref": "POL-PL-2024"
+    },
+    "status": "APPROVED",
+    "pii_masked": true,
+    "pii_entities": [
+      "ORGANIZATION"
+    ],
+    "audit_log": {
+      "event": "APPLICATION_PROCESSED",
+      "app_id": "1b39db60-80ab-43af-ab4f-b9bd37707cdd",
+      "timestamp": "2026-03-25T04:09:49.026816Z",
+      "details": {
+        "loan_type": "personal",
+        "risk_level": "HIGH",
+        "escalate": true,
+        "pii_found": [
+          "ORGANIZATION"
+        ]
+      },
+      "pii_masked": true,
+      "system": "Presidio Guardrails v1.0"
+    },
+    "submitted_at": "2026-03-25 09:39:49",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-25 10:47:12"
+  },
+  "8977d61d-a412-4833-a781-83114d8498ed": {
+    "application": {
+      "loan_type": "personal",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "credit_score": 789,
+      "age": 37,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre",
+      "employer": "Name Wipro Technologies",
+      "income": 32083,
+      "_doc_validation": {
+        "status": "complete",
+        "missing_documents": [],
+        "conflicts": [],
+        "validation_passed": true
+      }
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": [],
+      "conflicts": [],
+      "validation_passed": true
+    },
+    "policy_analysis": "Based on the provided policy context and user document data, I will evaluate the applicant's eligibility.\n\nThe applicant's loan type is \"Personal\", so I will refer to the corresponding policy context.\n\nHere are the policy criteria and their status:\n\n1. Age: \n   - The policy specifies a minimum age of 21 and a maximum age of 65 (age.min, age.max).\n   - However, the applicant's age is not provided in the application data.\n   - Status: NOT MET (due to lack of information)\n\n2. Minimum Income: \n   - The policy requires a minimum income of Rs.30,000 (min_income).\n   - The applicant's monthly income is Rs.32,083, which meets the requirement.\n   - Status: MET\n\n3. Minimum CIBIL Score: \n   - The policy requires a minimum CIBIL score of 700 (min_cibil).\n   - The applicant's credit score is 789, which meets the requirement.\n   - Status: MET\n\n4. Employment Minimum Years: \n   - The policy requires a minimum of 2 years of employment (employment_min_years).\n   - The applicant's employment years are 0.0, which does not meet the requirement.\n   - Status: NOT MET\n\n5. Maximum EMI Ratio: \n   - The policy specifies a maximum EMI ratio of 0.4 (max_emi_ratio).\n   - However, the applicant's EMI ratio is not provided in the application data.\n   - Status: NOT MET (due to lack of information)\n\n6. Maximum Loan Amount: \n   - The policy specifies a maximum loan amount of Rs.2,000,000 (max_loan_amount).\n   - The applicant's loan amount requested is Rs.0, which is within the limit.\n   - Status: MET\n\n7. Documents Required: \n   - The policy requires salary slip, employment proof, and CIBIL report (documents_required).\n   - However, the applicant's documents are not provided in the application data.\n   - Status: NOT MET (due to lack of information)\n\nBased on the above evaluation, the applicant is NOT ELIGIBLE due to unmet criteria (age, employment years, EMI ratio, and documents required).\n\nHowever, I must note that some information is missing, and the applicant's eligibility cannot be fully determined. Therefore, I recommend flagging this application for manual review to gather additional information and make a more informed decision.",
+    "risk": {
+      "level": "MEDIUM",
+      "score": 20,
+      "flags": [
+        "BORDERLINE_INCOME"
+      ],
+      "escalate": true,
+      "reasons": [
+        "Income Rs.32,083 within 10% of minimum Rs.30,000. Manual review recommended."
+      ],
+      "policy_ref": "POL-PL-2024"
+    },
+    "status": "APPROVED",
+    "pii_masked": false,
+    "pii_entities": [],
+    "audit_log": {
+      "event": "APPLICATION_PROCESSED",
+      "app_id": "8977d61d-a412-4833-a781-83114d8498ed",
+      "timestamp": "2026-03-25T05:15:19.554986Z",
+      "details": {
+        "loan_type": "personal",
+        "risk_level": "MEDIUM",
+        "escalate": true,
+        "pii_found": []
+      },
+      "pii_masked": true,
+      "system": "Presidio Guardrails v1.0"
+    },
+    "submitted_at": "2026-03-25 10:45:19",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-25 11:24:57"
+  },
+  "4e2307bf-fdd1-4ec5-89b6-e4be4c10a93b": {
+    "application": {
+      "loan_type": "personal",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "credit_score": 741,
+      "age": 34,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre",
+      "employer": "Name [ORGANIZATION MASKED]",
+      "income": 18000,
+      "_doc_validation": {
+        "status": "complete",
+        "missing_documents": [],
+        "conflicts": [],
+        "validation_passed": true
+      }
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": [],
+      "conflicts": [],
+      "validation_passed": true
+    },
+    "policy_analysis": "NOT ELIGIBLE \u2014 Monthly income Rs.18,000 does not meet the minimum requirement of Rs.30,000 for Personal Loan (Policy Reference: PERSONAL-INC-01). Application cannot proceed without meeting income criteria.",
+    "risk": {
+      "level": "HIGH",
+      "score": 40,
+      "flags": [
+        "INCOME_BELOW_THRESHOLD"
+      ],
+      "escalate": true,
+      "reasons": [
+        "Income Rs.18,000 below minimum Rs.30,000 (Policy: PERSONAL-INC-01)."
+      ],
+      "policy_ref": "POL-PL-2024"
+    },
+    "status": "APPROVED",
+    "pii_masked": true,
+    "pii_entities": [
+      "ORGANIZATION"
+    ],
+    "audit_log": {
+      "event": "APPLICATION_PROCESSED",
+      "app_id": "4e2307bf-fdd1-4ec5-89b6-e4be4c10a93b",
+      "timestamp": "2026-03-25T05:28:32.982665Z",
+      "details": {
+        "loan_type": "personal",
+        "risk_level": "HIGH",
+        "escalate": true,
+        "pii_found": [
+          "ORGANIZATION"
+        ]
+      },
+      "pii_masked": true,
+      "system": "Presidio Guardrails v1.0"
+    },
+    "submitted_at": "2026-03-25 10:58:32",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-25 11:25:04"
+  },
+  "b2b93ff0-0fe7-460f-ad38-ccf275b728de": {
+    "application": {
+      "loan_type": "home",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "income": 44900,
+      "credit_score": 793,
+      "age": 40,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre",
+      "_doc_validation": {
+        "status": "complete",
+        "missing_documents": [],
+        "conflicts": [],
+        "validation_passed": true
+      }
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": [],
+      "conflicts": [],
+      "validation_passed": true
+    },
+    "policy_analysis": "Based on the provided policy context and user document data, I will evaluate the applicant's eligibility.\n\n**Eligibility:** NOT ELIGIBLE\n\nHere are the policy criteria checks:\n\n1. **loan_type**: MET (Home loan type matches policy)\n2. **age_max_at_maturity**: NOT MET (No age information provided in the application data)\n3. **min_income**: MET (Monthly income Rs.44,900 is greater than the minimum Rs.40,000, as per **min_income**)\n4. **min_cibil**: MET (Credit score 793 is greater than the minimum 700, as per **min_cibil**)\n5. **max_ltv**: NOT MET (No loan amount specified, cannot determine LTV ratio, as per **max_ltv**)\n6. **max_emi_ratio**: NOT MET (No loan amount specified, cannot determine EMI ratio, as per **max_emi_ratio**)\n7. **employment_min_years**: NOT MET (Employment years 0.0 is less than the minimum 2 years, as per **employment_min_years**)\n8. **max_loan_amount**: NOT MET (No loan amount specified, cannot determine if it's within the maximum limit, as per **max_loan_amount**)\n9. **documents_required**: NOT MET (No information provided about the required documents: salary slip, employment proof, and CIBIL report, as per **documents_required**)\n\nThe applicant is NOT ELIGIBLE due to unmet criteria. However, I must note that some criteria cannot be evaluated due to missing information in the application data. If more information were provided, a more accurate assessment could be made.",
+    "risk": {
+      "level": "LOW",
+      "score": 0,
+      "flags": [],
+      "escalate": false,
+      "reasons": [
+        "No significant risk factors detected."
+      ],
+      "policy_ref": "POL-HL-2024"
+    },
+    "status": "APPROVED",
+    "pii_masked": false,
+    "pii_entities": [],
+    "audit_log": {
+      "event": "APPLICATION_PROCESSED",
+      "app_id": "b2b93ff0-0fe7-460f-ad38-ccf275b728de",
+      "timestamp": "2026-03-25T05:41:20.745088Z",
+      "details": {
+        "loan_type": "home",
+        "risk_level": "LOW",
+        "escalate": false,
+        "pii_found": []
+      },
+      "pii_masked": true,
+      "system": "Presidio Guardrails v1.0"
+    },
+    "submitted_at": "2026-03-25 11:11:20",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-25 11:24:53"
+  },
+  "a867cc5b-0325-4fda-a4cb-f26b9a7c12d3": {
+    "application": {
+      "loan_type": "personal",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "credit_score": 789,
+      "age": 37,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre",
+      "employer": "Name Wipro Technologies",
+      "income": 32083,
+      "_doc_validation": {
+        "status": "complete",
+        "missing_documents": [],
+        "conflicts": [],
+        "validation_passed": true
+      }
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": [],
+      "conflicts": [],
+      "validation_passed": true
+    },
+    "policy_analysis": "Based on the provided policy context and user document data, I will evaluate the applicant's eligibility.\n\n**Eligibility:** NOT ELIGIBLE\n\nHere are the policy criteria and their corresponding status:\n\n1. **Age**: NOT MET (policy field: age) - The policy requires a minimum age of 21 and a maximum age of 65, but the applicant's age is not provided.\n2. **Min Income**: MET (policy field: min_income) - The applicant's monthly income (Rs.32,083) is greater than the minimum required income (Rs.30,000).\n3. **Min CIBIL**: MET (policy field: min_cibil) - The applicant's credit score (789) is greater than the minimum required CIBIL score (700).\n4. **Employment Min Years**: NOT MET (policy field: employment_min_years) - The applicant's employment years (0.0) are less than the minimum required years (2).\n5. **Max EMI Ratio**: NOT APPLICABLE (policy field: max_emi_ratio) - The loan amount requested is Rs.0, so this criteria cannot be evaluated.\n6. **Max Loan Amount**: NOT APPLICABLE (policy field: max_loan_amount) - The loan amount requested is Rs.0, so this criteria cannot be evaluated.\n7. **Documents Required**: NOT MET (policy field: documents_required) - The applicant has not provided the required documents (salary slip, employment proof, CIBIL report).\n\nNote that the applicant's employment years and age are not provided or are less than the minimum required, making them NOT ELIGIBLE. Additionally, the loan amount requested is Rs.0, which makes it difficult to evaluate some of the criteria.",
+    "risk": {
+      "level": "MEDIUM",
+      "score": 20,
+      "flags": [
+        "BORDERLINE_INCOME"
+      ],
+      "escalate": true,
+      "reasons": [
+        "Income Rs.32,083 within 10% of minimum Rs.30,000. Manual review recommended."
+      ],
+      "policy_ref": "POL-PL-2024"
+    },
+    "status": "APPROVED",
+    "pii_masked": false,
+    "pii_entities": [],
+    "audit_log": {
+      "event": "APPLICATION_PROCESSED",
+      "app_id": "a867cc5b-0325-4fda-a4cb-f26b9a7c12d3",
+      "timestamp": "2026-03-25T06:20:39.323739Z",
+      "details": {
+        "loan_type": "personal",
+        "risk_level": "MEDIUM",
+        "escalate": true,
+        "pii_found": []
+      },
+      "pii_masked": true,
+      "system": "Presidio Guardrails v1.0"
+    },
+    "submitted_at": "2026-03-25 11:50:39",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-25 11:53:11"
+  },
+  "34e5c814-bf15-42e5-8cff-36ad327b0449": {
+    "application": {
+      "loan_type": "home",
+      "documents": {
+        "application_form": true,
+        "salary_slip": true,
+        "employment_proof": true,
+        "cibil_report": true
+      },
+      "credit_score": 821,
+      "age": 47,
+      "applicant_name": "TransUnion CIBIL Limited\nOne Indiabulls Centre",
+      "income": 110000,
+      "_doc_validation": {
+        "status": "complete",
+        "missing_documents": [],
+        "conflicts": [],
+        "validation_passed": true
+      }
+    },
+    "documents": {
+      "status": "complete",
+      "missing_documents": [],
+      "conflicts": [],
+      "validation_passed": true
+    },
+    "policy_analysis": "Based on the provided policy context and user document data, I will evaluate the applicant's eligibility.\n\n**Eligibility:** NOT ELIGIBLE\n\nHere are the policy criteria checks:\n\n1. **loan_type**: MET (Home loan type matches policy)\n2. **age_max_at_maturity**: NOT MET (Applicant's age is not provided, but employment years is 0, which may indicate age is not within the limit)\n3. **min_income**: MET (Monthly income Rs.110,000 is greater than the minimum Rs.40,000, as per **min_income**)\n4. **min_cibil**: MET (Credit score 821 is greater than the minimum 700, as per **min_cibil**)\n5. **max_ltv**: NOT MET (Loan amount requested is 0, which is not a valid input to check **max_ltv**)\n6. **max_emi_ratio**: NOT MET (Insufficient data to calculate EMI ratio, as loan amount is 0)\n7. **employment_min_years**: NOT MET (Employment years is 0, which is less than the minimum 2 years, as per **employment_min_years**)\n8. **max_loan_amount**: NOT MET (Loan amount requested is 0, which is not a valid input to check **max_loan_amount**)\n9. **documents_required**: NOT MET (No documents provided, as per **documents_required**)\n\nThe applicant does not meet the **employment_min_years** criteria, which is a clear NOT MET. Additionally, several other criteria cannot be evaluated due to missing or invalid input data. Therefore, the applicant is NOT ELIGIBLE based on the provided policy context.",
+    "risk": {
+      "level": "LOW",
+      "score": 0,
+      "flags": [],
+      "escalate": false,
+      "reasons": [
+        "No significant risk factors detected."
+      ],
+      "policy_ref": "POL-HL-2024"
+    },
+    "status": "APPROVED",
+    "pii_masked": false,
+    "pii_entities": [],
+    "audit_log": {
+      "event": "APPLICATION_PROCESSED",
+      "app_id": "34e5c814-bf15-42e5-8cff-36ad327b0449",
+      "timestamp": "2026-03-25T09:09:42.146493Z",
+      "details": {
+        "loan_type": "home",
+        "risk_level": "LOW",
+        "escalate": false,
+        "pii_found": []
+      },
+      "pii_masked": true,
+      "system": "Presidio Guardrails v1.0"
+    },
+    "submitted_at": "2026-03-25 14:39:42",
+    "decided_by": "PRag",
+    "decided_at": "2026-03-25 14:43:51"
+  }
+}

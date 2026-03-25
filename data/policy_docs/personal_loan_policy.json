@@ -1,0 +1,16 @@
+{
+  "loan_type": "personal",
+  "age": { "min": 21, "max": 65 },
+  "min_income": 30000,
+  "min_cibil": 700,
+  "employment_min_years": 2,
+  "max_emi_ratio": 0.4,
+  "max_loan_amount": 2000000,
+  "documents_required": [
+    "salary_slip",
+    "employment_proof",
+    "cibil_report"
+  ],
+  "policy_ref": "POL-PL-2024",
+  "notes": "Minimum monthly income Rs.30,000. CIBIL score minimum 700. Minimum 2 years employment."
+}

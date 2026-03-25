@@ -1,0 +1,48 @@
+{
+  "compliance_rules": [
+    {
+      "id": "C001",
+      "category": "kyc",
+      "rule": "KYC documents must be complete before loan processing",
+      "mandatory_documents": [
+        "identity_proof",
+        "address_proof",
+        "photo"
+      ],
+      "severity": "critical"
+    },
+    {
+      "id": "C002",
+      "category": "kyc",
+      "rule": "PAN mandatory for loans above 5 lakhs",
+      "condition": "loan_amount > 500000",
+      "required_document": "PAN"
+    },
+    {
+      "id": "C003",
+      "category": "risk",
+      "rule": "Customer must not be blacklisted",
+      "condition": "customer_status != blacklisted",
+      "severity": "critical"
+    },
+    {
+      "id": "C004",
+      "category": "risk",
+      "rule": "High value loans require additional scrutiny",
+      "condition": "loan_amount >= 500000",
+      "action": "escalate_to_HO"
+    },
+    {
+      "id": "C005",
+      "category": "validation",
+      "rule": "Loan application must be complete and signed",
+      "condition": "application_complete == true"
+    },
+    {
+      "id": "C006",
+      "category": "aml",
+      "rule": "Customer identity must not match sanction list",
+      "action": "reject_or_escalate"
+    }
+  ]
+}

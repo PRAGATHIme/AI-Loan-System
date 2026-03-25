@@ -1,0 +1,17 @@
+{
+  "loan_type": "education",
+  "age": { "min": 16, "max": 35 },
+  "academic_min_percentage": 50,
+  "requires_admission": true,
+  "max_loan_amount": 2000000,
+  "co_borrower_required": true,
+  "co_borrower_income_min": 25000,
+  "min_cibil": 650,
+  "documents_required": [
+    "salary_slip",
+    "employment_proof",
+    "cibil_report"
+  ],
+  "policy_ref": "POL-EL-2024",
+  "notes": "Co-borrower mandatory. Min CIBIL 650. No strict income minimum for primary applicant (student)."
+}

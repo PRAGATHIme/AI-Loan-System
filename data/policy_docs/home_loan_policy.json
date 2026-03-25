@@ -1,0 +1,17 @@
+{
+  "loan_type": "home",
+  "age_max_at_maturity": 70,
+  "min_income": 40000,
+  "min_cibil": 700,
+  "max_ltv": 0.8,
+  "max_emi_ratio": 0.5,
+  "employment_min_years": 2,
+  "max_loan_amount": 10000000,
+  "documents_required": [
+    "salary_slip",
+    "employment_proof",
+    "cibil_report"
+  ],
+  "policy_ref": "POL-HL-2024",
+  "notes": "Minimum monthly income Rs.40,000. CIBIL score minimum 700. Minimum 2 years employment."
+}

@@ -1,0 +1,209 @@
+{
+  "loan_policies": [
+    {
+      "loan_type": "personal_loan",
+      "eligibility": {
+        "age": {
+          "min": 21,
+          "max_salaried": 60,
+          "max_self_employed": 65
+        },
+        "employment": {
+          "salaried": {
+            "min_experience_years": 1,
+            "min_current_job_months": 6
+          },
+          "self_employed": {
+            "min_business_years": 2
+          }
+        },
+        "income": {
+          "salaried_min_monthly": 25000,
+          "self_employed_min_monthly": 30000
+        },
+        "credit_score": {
+          "min": 650,
+          "preferred": 750
+        },
+        "debt_to_income_ratio": {
+          "max": 0.5
+        }
+      },
+      "documents_required": [
+        "identity_proof",
+        "address_proof",
+        "income_proof",
+        "bank_statements"
+      ],
+      "loan_details": {
+        "loan_multiplier": "10-20x monthly income",
+        "collateral_required": false
+      },
+      "rejection_rules": [
+        {
+          "code": "AGE_INVALID",
+          "condition": "age < 21 OR exceeds max age"
+        },
+        {
+          "code": "LOW_INCOME",
+          "condition": "income < minimum threshold"
+        },
+        {
+          "code": "LOW_CREDIT_SCORE",
+          "condition": "credit_score < 650"
+        },
+        {
+          "code": "HIGH_DTI",
+          "condition": "debt_to_income_ratio > 0.5"
+        },
+        {
+          "code": "MISSING_DOCUMENTS",
+          "condition": "any required document missing"
+        }
+      ]
+    },
+    {
+      "loan_type": "home_loan",
+      "eligibility": {
+        "age": {
+          "min": 21,
+          "max_salaried": 60,
+          "max_self_employed": 65
+        },
+        "employment": {
+          "salaried": {
+            "min_experience_years": 2,
+            "min_current_job_years": 1
+          },
+          "self_employed": {
+            "min_business_years": 3
+          }
+        },
+        "income": {
+          "min_monthly": 40000
+        },
+        "credit_score": {
+          "preferred": 750
+        },
+        "repayment_capacity": {
+          "max_emi_ratio": 0.5
+        }
+      },
+      "documents_required": [
+        "identity_proof",
+        "address_proof",
+        "income_proof",
+        "bank_statements",
+        "property_documents"
+      ],
+      "property_requirements": [
+        "clear_legal_title",
+        "approved_building_plan",
+        "proper_valuation"
+      ],
+      "loan_details": {
+        "ltv": {
+          "upto_30L": 0.9,
+          "30L_to_75L": 0.8,
+          "above_75L": 0.75
+        }
+      },
+      "rejection_rules": [
+        {
+          "code": "LOW_INCOME",
+          "condition": "income < 40000"
+        },
+        {
+          "code": "LOW_CREDIT_SCORE",
+          "condition": "credit_score significantly below preferred"
+        },
+        {
+          "code": "HIGH_EMI",
+          "condition": "emi > 50% of income"
+        },
+        {
+          "code": "INVALID_PROPERTY",
+          "condition": "property requirements not met"
+        },
+        {
+          "code": "MISSING_DOCUMENTS",
+          "condition": "required documents missing"
+        }
+      ]
+    },
+    {
+      "loan_type": "education_loan",
+      "eligibility": {
+        "age": {
+          "min": 18
+        },
+        "admission": {
+          "required": true,
+          "condition": "must be admitted to recognized institution"
+        },
+        "co_applicant": {
+          "mandatory": true
+        }
+      },
+      "documents_required": [
+        "admission_letter",
+        "academic_records",
+        "identity_proof",
+        "address_proof",
+        "co_applicant_income_proof"
+      ],
+      "loan_details": {
+        "loan_amount": {
+          "india_max": 2000000,
+          "abroad_max": 5000000
+        },
+        "collateral": {
+          "upto_7_5L": false,
+          "above_7_5L": true
+        },
+        "repayment": {
+          "moratorium_months": "6-12",
+          "max_years": 15
+        }
+      },
+      "rejection_rules": [
+        {
+          "code": "NO_ADMISSION",
+          "condition": "no valid admission proof"
+        },
+        {
+          "code": "NO_CO_APPLICANT",
+          "condition": "co-applicant missing"
+        },
+        {
+          "code": "MISSING_DOCUMENTS",
+          "condition": "required documents missing"
+        }
+      ]
+    }
+  ],
+
+  "risk_bands": {
+    "low": {
+      "criteria": [
+        "meets all eligibility conditions",
+        "credit_score >= 750",
+        "no missing documents"
+      ]
+    },
+    "medium": {
+      "criteria": [
+        "meets minimum eligibility",
+        "credit_score between 650-749",
+        "minor document issues"
+      ]
+    },
+    "high": {
+      "criteria": [
+        "violates one or more eligibility rules",
+        "credit_score < 650",
+        "missing critical documents"
+      ]
+    }
+  }
+}

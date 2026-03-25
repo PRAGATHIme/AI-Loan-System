@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "rule_id": "R001",
+      "category": "eligibility",
+      "description": "Minimum income requirement",
+      "condition": "income < policy.income.min",
+      "severity": "high",
+      "reason_code": "LOW_INCOME",
+      "message": "Applicant income is below the minimum required threshold"
+    },
+    {
+      "rule_id": "R002",
+      "category": "eligibility",
+      "description": "Minimum credit score",
+      "condition": "credit_score < policy.credit_score.min",
+      "severity": "high",
+      "reason_code": "LOW_CREDIT_SCORE",
+      "message": "Credit score is below acceptable level"
+    },
+    {
+      "rule_id": "R003",
+      "category": "eligibility",
+      "description": "Debt to income ratio check",
+      "condition": "dti > policy.debt_to_income_ratio.max",
+      "severity": "medium",
+      "reason_code": "HIGH_DTI",
+      "message": "Debt-to-income ratio exceeds allowed limit"
+    },
+    {
+      "rule_id": "R004",
+      "category": "document",
+      "description": "Missing required documents",
+      "condition": "missing_documents == true",
+      "severity": "high",
+      "reason_code": "MISSING_DOCUMENTS",
+      "message": "Required documents are not provided"
+    },
+    {
+      "rule_id": "R005",
+      "category": "eligibility",
+      "description": "Age eligibility",
+      "condition": "age < policy.age.min OR age > policy.age.max",
+      "severity": "high",
+      "reason_code": "AGE_INVALID",
+      "message": "Applicant does not meet age criteria"
+    }
+  ]
+}
